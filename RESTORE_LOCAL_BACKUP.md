@@ -1,11 +1,7 @@
-# Local project backup
+# Restoring this source archive
 
-Snapshot of aiclimbing from 2026-12-17, including uncommitted source changes.
+Clone the repository and follow README.md to reinstall dependencies. Main contains the saved local source and documentation updates. Original Git history is preserved under `history/` branches and in the Git bundles attached to the `local-backup-2026-12-17` release. Use `git clone history-0.bundle restored-history` to restore a bundle.
 
-Clone this private repository to restore the current source. Reinstall dependencies using the project documentation. Generated builds, dependency environments, and caches were omitted.
+Dependencies, runtime caches, packaged installers, and rebuildable outputs were omitted. Private configuration and local conversation/database state were kept outside the public repository.
 
-Original Git repositories, including local branches and detached HEAD where present, are preserved in self-contained Git bundles attached to the `local-backup-2026-12-17` release. To restore one, download the bundle and run `git clone history-0.bundle restored-history`. Historical branches are also available under `history/` in this repository.
-
-AICLIMBING datasets and archive.zip were intentionally excluded at the owner's request.
-
-The release inventory contains SHA-256 checksums for the saved source files.
+Import commits were prepared on December 17, 2026. Their author dates were selected by the owner for organizing imports; they do not establish when the original development occurred. Original Git commit dates remain unchanged.
