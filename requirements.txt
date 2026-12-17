@@ -1,0 +1,19 @@
+# Web app
+fastapi
+uvicorn[standard]
+python-multipart
+pillow
+pillow-heif
+# Click-to-outline (Segment Anything 2.1, pretrained; ~180 MB download on first run)
+torch
+transformers>=4.56
+accelerate
+# Dataset + color experiments
+numpy
+opencv-python-headless
+scikit-image
+huggingface_hub
+# Browser test (tests/ui_smoke.py; uses installed Google Chrome)
+playwright
+# Hold-detection training (paused; not needed for the web app)
+# ultralytics

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Hold Picker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Screen 1: choose a photo -->
+  <section id="home" class="screen">
+    <header class="home-head">
+      <h1>Hold Picker</h1>
+      <p>Take or upload a photo of a boulder, then tap each hold on the climb.</p>
+    </header>
+
+    <label class="upload">
+      <input id="file" type="file" accept="image/jpeg,image/png,image/*" hidden>
+      <span class="upload-title">Upload a wall photo</span>
+      <span class="upload-sub">On a phone this opens the camera or your photo library</span>
+    </label>
+    <p id="upload-status" class="status" role="status"></p>
+
+    <h2>Your photos</h2>
+    <div id="recent" class="grid"><p class="empty">Nothing yet.</p></div>
+
+    <h2>Sample routes</h2>
+    <p class="hint">Each photo frames one route from a real gym. Click the holds of the color in its name.</p>
+    <div id="samples" class="grid"></div>
+  </section>
+
+  <!-- Screen 2: mark holds -->
+  <section id="editor" class="screen" hidden>
+    <div class="topbar">
+      <button id="back" class="ghost" aria-label="Back to photos">‹ Photos</button>
+      <input id="climb-name" placeholder="Climb name" maxlength="200">
+      <button id="autoselect" title="Find every hold of the color in the route's name (e.g. 'Yellow route')">Auto-select route</button>
+      <input id="climb-grade" placeholder="Grade" maxlength="20">
+      <span id="save-status" class="status" role="status"></span>
+    </div>
+
+    <div id="stage">
+      <canvas id="canvas"></canvas>
+      <div class="overlay">
+        <div id="counts" class="counts"></div>
+        <div id="reason" class="counts" hidden></div>
+      </div>
+      <div class="view-buttons">
+        <button id="toggle-holds" class="ghost" aria-pressed="true" title="Show or hide the hold outlines (H)">Hide holds</button>
+        <button id="fit" class="ghost" title="Fit photo to screen (F)">Fit</button>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="roles" role="radiogroup" aria-label="What the next click marks">
+        <button class="role" data-role="hold"   role="radio" title="A hold on the route, usable as a hand or a foot"><i></i>Hold <kbd>1</kbd></button>
+        <button class="role" data-role="start"  role="radio"><i></i>Start <kbd>2</kbd></button>
+        <button class="role" data-role="finish" role="radio"><i></i>Finish <kbd>3</kbd></button>
+      </div>
+      <div class="legend" aria-label="Colors">
+        <span><i class="start"></i>Start</span><span><i class="finish"></i>Finish</span><span><i class="hold"></i>Hand or foot</span>
+      </div>
+      <div class="outline-size" role="group" aria-label="Outline size for the selected hold">
+        <button id="smaller" title="Outline less (hold only, not the volume under it) ( [ )" disabled>− Smaller <kbd>[</kbd></button>
+        <button id="larger" title="Outline more ( ] )" disabled>+ Larger <kbd>]</kbd></button>
+      </div>
+      <div class="actions">
+        <button id="undo" title="Undo (Ctrl/Cmd+Z)">Undo</button>
+        <button id="delete" title="Delete selected hold (Backspace)" disabled>Delete</button>
+        <button id="export" title="Download holds as JSON">Export</button>
+      </div>
+    </div>
+    <p id="help" class="help">Name the climb by its color (e.g. "Yellow route") and its holds are selected automatically. Fix mistakes: click a hold and press Delete to remove it, or click a missed hold to add it. The start (green) and finish (pink) are detected too; click a hold and press Start or Finish to change them. Every other hold (cyan) can be used as a hand or a foot. Drag to pan; pinch or scroll to zoom.</p>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>
